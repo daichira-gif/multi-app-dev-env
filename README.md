@@ -134,12 +134,13 @@ Vite アプリはリポジトリ直下の `wrangler.jsonc` で Workers Builds �
 {
   "name": "<app-name>",
   "compatibility_date": "2026-12-06",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "previews": {}
 }
 ```
 
 - 上限チェック： `dist/` の総ファイル数 20,000 未満・各ファイル 25 MiB 未満。
-- 注意： このプロジェクトの Workers Builds は main 以外のブランチのコミットでは開始直後に失敗し、main のビルドだけが成功しました。PR のブランチ側チェックの赤は失敗の判定に使わず、マージ後の main ビルドで判定します。
+- 注意： ブランチのデプロイは `npx wrangler preview` で実行され、`wrangler.jsonc` に `previews` ブロックが無いとデプロイ工程で失敗します（ビルド自体は成功します）。本番（main）のデプロイには不要です。ブランチ側チェックが赤い場合は、まずビルドログの末尾で失敗工程を切り分けてください。
 - `.gitignore` されている生成物はビルドに含まれません。公開物に含めたい場合は、サイズと配布条件を確認したうえでリポジトリに含めます。
 
 ## 10. 運用メモ・制約まとめ

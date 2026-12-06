@@ -123,7 +123,7 @@ cd ~/workspaces/<project>
 PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium
 ```
 
-- プロジェクト固有の外部データ（地図タイル等）が必要な場合は、各プロジェクトの用意する取得スクリプトで揃えてから再ビルドします（例： water-patrol-demo は `python3 scripts/download-geography.py tiles`）。
+- プロジェクト固有の外部データが必要な場合は、各プロジェクトの用意する取得スクリプトで揃えてから再ビルドします。
 - 検証の入口は各プロジェクトの `scripts/verify.sh`（依存導入→単体テスト→ビルド→e2e）に統一します。
 
 ## 9. Cloudflare Workers へのデプロイ（静的アセット）
@@ -140,7 +140,7 @@ Vite アプリはリポジトリ直下の `wrangler.jsonc` で Workers Builds �
 
 - 上限チェック： `dist/` の総ファイル数 20,000 未満・各ファイル 25 MiB 未満。
 - 注意： このプロジェクトの Workers Builds は main 以外のブランチのコミットでは開始直後に失敗し、main のビルドだけが成功しました。PR のブランチ側チェックの赤は失敗の判定に使わず、マージ後の main ビルドで判定します。
-- `.gitignore` されている生成物（地図タイル等）はビルドに含まれません。公開物に含めたい場合は、サイズを確認したうえでリポジトリに含めます。
+- `.gitignore` されている生成物はビルドに含まれません。公開物に含めたい場合は、サイズと配布条件を確認したうえでリポジトリに含めます。
 
 ## 10. 運用メモ・制約まとめ
 
